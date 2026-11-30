@@ -1,3 +1,5 @@
+le
+ · CSS
 /* ───────────────────────────────────────────
    PALETTE — Plum
    Other options, if you ever want to switch:
@@ -6,7 +8,7 @@
      Prussian    accent #2f5d78  bg #fcfcfa  rule #dfe3e5
      Ochre       accent #a9792a  bg #fdfbf4  rule #e8e1cf
    ─────────────────────────────────────────── */
-
+ 
 :root {
   --ink:    #1d1a1b;
   --muted:  #8b8286;
@@ -15,11 +17,11 @@
   --rule:   #e9dee2;
   --card:   #f6eff1;
 }
-
+ 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-
+ 
 html { scroll-behavior: smooth; }
-
+ 
 body {
   font-family: 'EB Garamond', Georgia, serif;
   font-size: 18px;
@@ -28,7 +30,7 @@ body {
   background: var(--bg);
   transition: background 0.25s, color 0.25s;
 }
-
+ 
 /* ── Navbar ───────────────────────────────── */
 .navbar {
   position: sticky;
@@ -39,7 +41,7 @@ body {
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
 }
-
+ 
 .navbar-inner {
   max-width: 860px;
   margin: 0 auto;
@@ -50,7 +52,7 @@ body {
   justify-content: space-between;
   gap: 24px;
 }
-
+ 
 .brand {
   font-size: 1.18rem;
   color: var(--ink);
@@ -58,11 +60,11 @@ body {
   white-space: nowrap;
   transition: opacity 0.3s;
 }
-
+ 
 .brand b { font-weight: 500; }
-
+ 
 .navbar.at-top .brand { opacity: 0; pointer-events: none; }
-
+ 
 .nav-links {
   list-style: none;
   display: flex;
@@ -73,24 +75,24 @@ body {
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-
+ 
 .nav-links a {
   color: var(--muted);
   text-decoration: none;
   transition: color 0.15s;
 }
-
+ 
 .nav-links a:hover,
 .nav-links a.active { color: var(--accent); }
-
-
+ 
+ 
 /* ── Layout ───────────────────────────────── */
 .wrap {
   max-width: 860px;
   margin: 0 auto;
   padding: 72px 32px 40px;
 }
-
+ 
 /* ── Links ────────────────────────────────── */
 a {
   color: var(--accent);
@@ -98,9 +100,9 @@ a {
   border-bottom: 1px solid transparent;
   transition: border-color 0.15s, color 0.15s;
 }
-
+ 
 a:hover { border-bottom-color: var(--accent); }
-
+ 
 /* ── Home ─────────────────────────────────── */
 h1.name {
   font-size: 3.1rem;
@@ -109,34 +111,42 @@ h1.name {
   letter-spacing: -0.01em;
   margin-bottom: 30px;
 }
-
+ 
 h1.name b { font-weight: 400; }
-
+ 
 h2.section {
   font-size: 1.55rem;
   font-weight: 400;
   line-height: 1.3;
   margin: 40px 0 12px;
 }
-
-h2.section:first-of-type { margin-top: 0; }
-
+ 
+.intro-text h2.section { margin-top: 0; }
+ 
+.intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 44px;
+}
+ 
+.intro-text { flex: 1; min-width: 0; }
+ 
 .profile-photo {
-  float: right;
-  width: 232px;
-  height: 232px;
+  flex: none;
+  width: 220px;
+  height: 220px;
   object-fit: cover;
   border-radius: 4px;
-  margin: 6px 0 22px 38px;
+  margin-top: 58px;   /* lines up with the first line of body text */
   filter: grayscale(12%);
 }
-
+ 
 .photo-fallback {
-  float: right;
-  width: 232px;
-  height: 232px;
+  flex: none;
+  width: 220px;
+  height: 220px;
   border-radius: 4px;
-  margin: 6px 0 22px 38px;
+  margin-top: 58px;
   background: var(--card);
   border: 1px solid var(--rule);
   display: none;
@@ -148,20 +158,20 @@ h2.section:first-of-type { margin-top: 0; }
   text-transform: uppercase;
   color: var(--muted);
 }
-
+ 
 p + p { margin-top: 1em; }
-
+ 
 .clear { clear: both; }
-
+ 
 .interests {
   font-size: 0.9em;
   color: var(--muted);
   line-height: 1.8;
   margin-top: 28px;
 }
-
+ 
 .interests strong { color: var(--ink); font-weight: 500; }
-
+ 
 /* ── Contact row ──────────────────────────── */
 .contact {
   display: flex;
@@ -174,15 +184,15 @@ p + p { margin-top: 1em; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-
+ 
 .contact a {
   color: var(--muted);
   border-bottom: 1px solid var(--rule);
   padding-bottom: 2px;
 }
-
+ 
 .contact a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-
+ 
 /* ── News ─────────────────────────────────── */
 .news-item {
   display: grid;
@@ -192,9 +202,9 @@ p + p { margin-top: 1em; }
   font-size: 0.97em;
   line-height: 1.6;
 }
-
+ 
 .news-sep { color: var(--rule); padding-top: 3px; }
-
+ 
 .news-date {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11.5px;
@@ -202,9 +212,9 @@ p + p { margin-top: 1em; }
   padding-top: 4px;
   white-space: nowrap;
 }
-
+ 
 .news-hidden { display: none; }
-
+ 
 .toggle-btn {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
@@ -218,9 +228,9 @@ p + p { margin-top: 1em; }
   margin-top: 14px;
   transition: color 0.15s;
 }
-
+ 
 .toggle-btn:hover { color: var(--accent); }
-
+ 
 /* ── Page titles (sub-pages) ──────────────── */
 h1.page-title {
   font-size: 3rem;
@@ -228,13 +238,13 @@ h1.page-title {
   letter-spacing: -0.01em;
   margin-bottom: 8px;
 }
-
+ 
 .page-intro {
   color: var(--muted);
   font-size: 0.95em;
   margin-bottom: 44px;
 }
-
+ 
 /* ── Publications ─────────────────────────── */
 .group {
   display: grid;
@@ -243,37 +253,37 @@ h1.page-title {
   border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   padding: 30px 0 14px;
 }
-
+ 
 /* ── Publication entries ── */
 .pub-list { margin-top: 8px; }
-
+ 
 .pub-entry { margin-bottom: 34px; }
-
+ 
 .pub-entry .pub-title {
   font-size: 1.12em;
   font-weight: 400;
   line-height: 1.35;
   margin-bottom: 1px;
 }
-
+ 
 .pub-entry .pub-title a { color: var(--accent); }
 .pub-entry .pub-title a:hover { border-bottom-color: var(--accent); }
-
+ 
 .pub-entry .authors {
   font-size: 0.97em;
   color: var(--ink);
   line-height: 1.5;
 }
-
+ 
 .pub-entry .authors b { font-weight: 600; }
-
+ 
 .pub-entry .venue {
   font-size: 0.97em;
   font-weight: 600;
   color: var(--ink);
   margin-top: 1px;
 }
-
+ 
 .pub-entry .venue .extra {
   font-weight: 400;
   color: var(--accent);
@@ -283,12 +293,12 @@ h1.page-title {
   text-transform: uppercase;
   margin-left: 10px;
 }
-
+ 
 .pub-entry .venue .status {
   font-weight: 400;
   color: var(--muted);
 }
-
+ 
 .group-year {
   grid-column: 2;
   grid-row: 1;
@@ -297,7 +307,7 @@ h1.page-title {
   line-height: 1;
   color: var(--accent);
 }
-
+ 
 .group-venue {
   grid-column: 2;
   grid-row: 1;
@@ -311,7 +321,7 @@ h1.page-title {
   line-height: 1.6;
   padding-top: 7px;
 }
-
+ 
 .group-year.small {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10.5px;
@@ -319,30 +329,30 @@ h1.page-title {
   text-transform: uppercase;
   padding-top: 8px;
 }
-
+ 
 .group-items { grid-column: 1; grid-row: 1; }
-
+ 
 .pub { margin-bottom: 26px; }
 .group-items > .pub:only-child { margin-bottom: 8px; }
 .pub:last-child { margin-bottom: 10px; }
-
+ 
 .pub-title {
   font-size: 1.05em;
   font-weight: 500;
   line-height: 1.4;
   margin-bottom: 2px;
 }
-
+ 
 .pub-title a { color: var(--ink); }
 .pub-title a:hover { color: var(--accent); }
-
+ 
 .pub-authors { font-size: 0.9em; color: var(--muted); line-height: 1.55; }
 .pub-authors em { font-style: normal; color: var(--ink); border-bottom: 1px solid var(--rule); }
-
+ 
 .pub-venue { font-size: 0.9em; color: var(--muted); font-style: italic; line-height: 1.5; }
-
+ 
 .pub-links { margin-top: 9px; display: flex; gap: 8px; flex-wrap: wrap; }
-
+ 
 .pub-links a, .pub-tag {
   font-family: 'JetBrains Mono', monospace;
   font-size: 9.5px;
@@ -354,11 +364,11 @@ h1.page-title {
   color: var(--accent);
   line-height: 1.6;
 }
-
+ 
 .pub-links a:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-
+ 
 .pub-tag { color: var(--muted); border-color: var(--rule); }
-
+ 
 /* ── Service ──────────────────────────────── */
 .svc-label {
   font-family: 'JetBrains Mono', monospace;
@@ -368,9 +378,9 @@ h1.page-title {
   color: var(--muted);
   margin-bottom: 14px;
 }
-
+ 
 .svc-list { list-style: none; font-size: 0.97em; }
-
+ 
 .svc-list li {
   display: flex;
   justify-content: space-between;
@@ -378,9 +388,9 @@ h1.page-title {
   padding: 9px 0;
   border-bottom: 1px solid var(--rule);
 }
-
+ 
 .svc-list li:last-child { border-bottom: none; }
-
+ 
 .svc-year {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
@@ -388,7 +398,7 @@ h1.page-title {
   white-space: nowrap;
   padding-top: 3px;
 }
-
+ 
 /* ── Footer ───────────────────────────────── */
 footer {
   max-width: 860px;
@@ -400,7 +410,7 @@ footer {
   color: var(--muted);
   border-top: 1px solid var(--rule);
 }
-
+ 
 /* ── Responsive ───────────────────────────── */
 @media (max-width: 680px) {
   .wrap { padding: 48px 22px 32px; }
@@ -410,12 +420,11 @@ footer {
   .brand { font-size: 1rem; }
   h1.name { font-size: 2.1rem; }
   h1.page-title { font-size: 2.1rem; }
+  .intro { flex-direction: column-reverse; gap: 26px; }
   .profile-photo, .photo-fallback {
-    float: none;
-    display: block;
-    width: 160px;
-    height: 160px;
-    margin: 0 0 24px;
+    width: 150px;
+    height: 150px;
+    margin-top: 0;
   }
   .photo-fallback.show { display: flex; }
   .news-item { grid-template-columns: 54px 8px 1fr; gap: 0 9px; margin-bottom: 15px; font-size: 0.93em; }
